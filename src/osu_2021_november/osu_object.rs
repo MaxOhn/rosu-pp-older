@@ -259,7 +259,7 @@ impl OsuObject {
                                     .partial_cmp(&final_span_end_time)
                                     .unwrap_or(Ordering::Equal)
                             })
-                            .map_or_else(identity, identity);
+                            .unwrap_or_else(identity);
 
                         nested_objects.insert(idx, legacy_last_tick);
                     }
