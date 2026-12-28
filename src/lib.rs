@@ -16,7 +16,7 @@ pub mod osu_2021_july;
 pub mod osu_2021_november;
 pub mod osu_2022;
 pub mod osu_2024;
-pub mod osu_2025;
+pub mod osu_2025_march;
 pub mod osu_2025_october;
 
 pub mod mania_2018;
@@ -31,6 +31,6 @@ pub mod fruits_ppv1;
 pub mod taiko_2020;
 pub mod taiko_2022;
 pub mod taiko_2024;
-pub mod taiko_2025;
+pub mod taiko_2025_march;
 pub mod taiko_2025_october;
 pub mod taiko_ppv1;
