@@ -19,13 +19,13 @@ const PLAYFIELD_WIDTH: f32 = 512.0;
 
 #[derive(Clone, PartialEq)]
 #[must_use]
-pub struct OsuStars {
+pub struct CatchStars {
     difficulty: Difficulty,
 }
 
-impl OsuStars {
+impl CatchStars {
     /// Create a new difficulty calculator.
-    #[allow(clippy::new_without_default)]
+    #[expect(clippy::new_without_default)]
     pub fn new() -> Self {
         Self {
             difficulty: Difficulty::new(),
