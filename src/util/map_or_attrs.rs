@@ -3,7 +3,7 @@ use std::{
     fmt::{Debug, Formatter, Result as FmtResult},
 };
 
-use rosu_pp::{model::mode::ConvertError, Beatmap};
+use rosu_pp::{any::CalculateError, model::mode::ConvertError, Beatmap};
 
 pub enum MapOrAttrs<'map, A> {
     Map(Cow<'map, Beatmap>),
@@ -22,6 +22,17 @@ impl<A> MapOrAttrs<'_, A> {
         Ok(())
     }
 
+    pub fn checked_insert_attrs<F>(&mut self, attrs_fn: F) -> Result<(), CalculateError>
+    where
+        F: FnOnce(&Beatmap) -> Result<A, CalculateError>,
+    {
+        if let Self::Map(map) = self {
+            *self = Self::Attrs(attrs_fn(map)?);
+        }
+
+        Ok(())
+    }
+
     /// Get a reference to the attributes.
     ///
     /// # Safety
@@ -31,6 +42,18 @@ impl<A> MapOrAttrs<'_, A> {
         // as argument, unfortunately, makes it impossible to pass another
         // mutable reference later on. Instead we split it up into two
         // functions: first `insert_attrs` and then `get_attrs`.
+        match self {
+            Self::Attrs(attrs) => attrs,
+            // SAFETY: Up to the caller to uphold
+            Self::Map(_) => unsafe { std::hint::unreachable_unchecked() },
+        }
+    }
+
+    /// Consume the [`MapOrAttrs`] and return its attributes.
+    ///
+    /// # Safety
+    /// Caller must ensure that this [`MapOrAttrs`] contains attributes.
+    pub unsafe fn into_attrs(self) -> A {
         match self {
             Self::Attrs(attrs) => attrs,
             // SAFETY: Up to the caller to uphold

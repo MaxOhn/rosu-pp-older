@@ -1,5 +1,3 @@
-#![expect(unused)]
-
 use std::cmp::Ordering;
 
 /// Stores the sorted order for an initial list so that multiple

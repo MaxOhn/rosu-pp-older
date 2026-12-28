@@ -10,11 +10,13 @@ pub mod map_or_attrs;
 pub mod math;
 pub mod mods;
 pub mod random;
+pub mod ruleset_ext;
 pub mod skills;
 pub mod sort;
 pub mod special_functions;
 pub mod strains_vec;
 pub mod sync;
+pub mod traits;
 
 #[macro_use]
 mod macros;

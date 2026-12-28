@@ -254,6 +254,12 @@ pub(crate) trait GameModsExt {
 
     fn random_seed(&self) -> Option<i32>;
 
+    fn attraction_strength(&self) -> Option<f64>;
+
+    fn deflate_start_scale(&self) -> Option<f64>;
+
+    fn hd_only_fade_approach_circles(&self) -> bool;
+
     define_has_mod! {
         nf: + NoFail ["NoFail"],
         ez: + Easy ["Easy"],
@@ -388,6 +394,37 @@ impl GameModsExt for GameMods {
                 _ => None,
             })
             .map(|seed| seed as i32)
+    }
+
+    fn attraction_strength(&self) -> Option<f64> {
+        let Self::Lazer(mods) = self else { return None };
+
+        mods.iter().find_map(|m| match m {
+            GameMod::MagnetisedOsu(mg) => mg.attraction_strength,
+            _ => None,
+        })
+    }
+
+    fn deflate_start_scale(&self) -> Option<f64> {
+        let Self::Lazer(mods) = self else { return None };
+
+        mods.iter().find_map(|m| match m {
+            GameMod::DeflateOsu(df) => df.start_scale,
+            _ => None,
+        })
+    }
+
+    fn hd_only_fade_approach_circles(&self) -> bool {
+        let Self::Lazer(mods) = self else {
+            return false;
+        };
+
+        mods.iter()
+            .find_map(|m| match m {
+                GameMod::HiddenOsu(hd) => hd.only_fade_approach_circles,
+                _ => None,
+            })
+            .unwrap_or_default()
     }
 
     impl_has_mod! {
