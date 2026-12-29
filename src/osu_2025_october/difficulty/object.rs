@@ -5,7 +5,6 @@ use rosu_map::util::Pos;
 use crate::any::difficulty::object::{HasStartTime, IDifficultyObject};
 use crate::osu_2025_october::object::{OsuObject, OsuObjectKind};
 
-
 use super::{scaling_factor::ScalingFactor, HD_FADE_OUT_DURATION_MULTIPLIER};
 
 pub struct OsuDifficultyObject<'a> {

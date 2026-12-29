@@ -1,7 +1,7 @@
 use crate::taiko_2025_october::difficulty::{
-        evaluators::{RhythmEvaluator, StaminaEvaluator},
-        object::{TaikoDifficultyObject, TaikoDifficultyObjects},
-    };
+    evaluators::{RhythmEvaluator, StaminaEvaluator},
+    object::{TaikoDifficultyObject, TaikoDifficultyObjects},
+};
 use crate::util::difficulty::logistic;
 
 define_skill! {

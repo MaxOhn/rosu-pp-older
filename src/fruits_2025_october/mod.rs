@@ -1,14 +1,16 @@
 use rosu_map::section::general::GameMode;
 
-use rosu_pp::Difficulty;
 use rosu_pp::any::CalculateError;
-use rosu_pp::Beatmap;
 use rosu_pp::model::mode::{ConvertError, IGameMode};
+use rosu_pp::Beatmap;
+use rosu_pp::Difficulty;
 
 pub use self::{
     attributes::{CatchDifficultyAttributes, CatchPerformanceAttributes},
     difficulty::gradual::CatchGradualDifficulty,
-    performance::{CatchPerformance, gradual::CatchGradualPerformance},
+    performance::{
+        gradual::CatchGradualPerformance, CatchPerformance, CatchPerformance as FruitsPP,
+    },
     score_state::{CatchHitResults, CatchScoreState},
     strains::CatchStrains,
 };

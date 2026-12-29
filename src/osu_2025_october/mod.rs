@@ -11,7 +11,10 @@ use rosu_pp::Difficulty;
 pub use self::{
     attributes::{OsuDifficultyAttributes, OsuPerformanceAttributes},
     difficulty::gradual::OsuGradualDifficulty,
-    performance::{gradual::OsuGradualPerformance, InspectOsuPerformance, OsuPerformance},
+    performance::{
+        gradual::OsuGradualPerformance, InspectOsuPerformance, OsuPerformance,
+        OsuPerformance as OsuPP,
+    },
     score_state::{OsuHitResults, OsuScoreOrigin, OsuScoreState},
     strains::OsuStrains,
 };

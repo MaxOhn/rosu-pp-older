@@ -3,7 +3,6 @@ use std::cmp;
 use crate::any::difficulty::object::IDifficultyObject;
 use crate::osu_2025_october::{difficulty::object::OsuDifficultyObject, object::OsuObjectKind};
 
-
 pub struct FlashlightEvaluator {
     scaling_factor: f64,
     time_preempt: f64,

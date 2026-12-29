@@ -1,5 +1,7 @@
 use crate::any::difficulty::object::IDifficultyObject;
-use crate::taiko_2025_october::difficulty::object::{TaikoDifficultyObject, TaikoDifficultyObjects};
+use crate::taiko_2025_october::difficulty::object::{
+    TaikoDifficultyObject, TaikoDifficultyObjects,
+};
 
 pub struct StaminaEvaluator;
 

@@ -1,8 +1,7 @@
 use std::cmp;
 
-use rosu_pp::model::hit_object::Spinner;
 use crate::osu_2025_october::object::{OsuObject, OsuObjectKind};
-
+use rosu_pp::model::hit_object::Spinner;
 
 pub struct NestedScorePerObject;
 

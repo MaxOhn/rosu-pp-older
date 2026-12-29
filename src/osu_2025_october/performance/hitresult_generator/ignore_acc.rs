@@ -1,8 +1,7 @@
 use std::{cmp, mem};
 
-use rosu_pp::any::{HitResultGenerator, HitResultPriority, hitresult_generator::IgnoreAccuracy};
 use crate::osu_2025_october::{InspectOsuPerformance, Osu, OsuHitResults};
-
+use rosu_pp::any::{hitresult_generator::IgnoreAccuracy, HitResultGenerator, HitResultPriority};
 
 impl HitResultGenerator<Osu> for IgnoreAccuracy {
     fn generate_hitresults(inspect: InspectOsuPerformance<'_>) -> OsuHitResults {
@@ -71,9 +70,8 @@ impl HitResultGenerator<Osu> for IgnoreAccuracy {
 
 #[cfg(test)]
 mod tests {
-        use rosu_pp::Difficulty;
     use crate::osu_2025_october::OsuDifficultyAttributes;
-
+    use rosu_pp::Difficulty;
 
     use super::*;
 

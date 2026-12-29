@@ -1,10 +1,9 @@
 use crate::any::difficulty::object::IDifficultyObject;
 use crate::osu_2025_october::difficulty::object::OsuDifficultyObject;
 use crate::util::{
-        difficulty::{milliseconds_to_bpm, reverse_lerp, smootherstep, smoothstep},
-        float_ext::FloatExt,
-    };
-
+    difficulty::{milliseconds_to_bpm, reverse_lerp, smootherstep, smoothstep},
+    float_ext::FloatExt,
+};
 
 pub struct AimEvaluator;
 

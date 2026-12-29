@@ -2,7 +2,6 @@ use crate::any::difficulty::object::IDifficultyObject;
 use crate::osu_2025_october::difficulty::object::OsuDifficultyObject;
 use crate::util::difficulty::{bpm_to_milliseconds, milliseconds_to_bpm};
 
-
 pub struct SpeedEvaluator;
 
 impl SpeedEvaluator {

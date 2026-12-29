@@ -1,12 +1,12 @@
 use crate::any::difficulty::{object::IDifficultyObject, skills::strain_decay};
 use crate::taiko_2025_october::difficulty::{
-        evaluators::StaminaEvaluator,
-        object::{TaikoDifficultyObject, TaikoDifficultyObjects},
-    };
+    evaluators::StaminaEvaluator,
+    object::{TaikoDifficultyObject, TaikoDifficultyObjects},
+};
 use crate::util::{
-        difficulty::{logistic_exp, reverse_lerp},
-        sync::Weak,
-    };
+    difficulty::{logistic_exp, reverse_lerp},
+    sync::Weak,
+};
 
 define_skill! {
     #[derive(Clone)]

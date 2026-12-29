@@ -1,8 +1,8 @@
 use crate::taiko_2025_october::difficulty::utils::has_interval::HasInterval;
 use crate::util::{
-        float_ext::FloatExt,
-        sync::{RefCount, Weak},
-    };
+    float_ext::FloatExt,
+    sync::{RefCount, Weak},
+};
 
 pub struct IntervalGroupingUtils;
 

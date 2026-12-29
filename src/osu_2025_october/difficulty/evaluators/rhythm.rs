@@ -4,7 +4,6 @@ use crate::any::difficulty::object::IDifficultyObject;
 use crate::osu_2025_october::difficulty::object::OsuDifficultyObject;
 use crate::util::difficulty::{logistic, smoothstep_bell_curve};
 
-
 pub struct RhythmEvaluator;
 
 impl RhythmEvaluator {

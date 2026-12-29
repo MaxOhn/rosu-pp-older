@@ -1,9 +1,9 @@
 use std::cmp;
 
-use rosu_pp::Difficulty;
-use rosu_pp::any::InspectablePerformance;
 use crate::fruits_2025_october::Catch;
 use crate::fruits_2025_october::CatchDifficultyAttributes;
+use rosu_pp::any::InspectablePerformance;
+use rosu_pp::Difficulty;
 
 /// Inspectable [`CatchPerformance`] to expose all of its internal details.
 ///

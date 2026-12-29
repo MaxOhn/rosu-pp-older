@@ -1,4 +1,6 @@
-use crate::taiko_2025_october::difficulty::object::{TaikoDifficultyObject, TaikoDifficultyObjects};
+use crate::taiko_2025_october::difficulty::object::{
+    TaikoDifficultyObject, TaikoDifficultyObjects,
+};
 use crate::util::sync::{RefCount, Weak};
 
 use super::data::{

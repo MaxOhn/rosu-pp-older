@@ -1,7 +1,7 @@
 use std::{cmp, mem};
 
-use rosu_pp::any::{HitResultGenerator, HitResultPriority, hitresult_generator::IgnoreAccuracy};
 use crate::taiko_2025_october::{InspectTaikoPerformance, Taiko, TaikoHitResults};
+use rosu_pp::any::{hitresult_generator::IgnoreAccuracy, HitResultGenerator, HitResultPriority};
 
 impl HitResultGenerator<Taiko> for IgnoreAccuracy {
     fn generate_hitresults(inspect: InspectTaikoPerformance<'_>) -> TaikoHitResults {

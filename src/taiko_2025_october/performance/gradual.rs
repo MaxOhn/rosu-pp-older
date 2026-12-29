@@ -1,8 +1,8 @@
-use rosu_pp::Beatmap;
-use rosu_pp::Difficulty;
+use crate::taiko_2025_october::{difficulty::gradual::TaikoGradualDifficulty, TaikoScoreState};
 use rosu_pp::any::CalculateError;
 use rosu_pp::model::mode::ConvertError;
-use crate::taiko_2025_october::{TaikoScoreState, difficulty::gradual::TaikoGradualDifficulty};
+use rosu_pp::Beatmap;
+use rosu_pp::Difficulty;
 
 use super::TaikoPerformanceAttributes;
 
@@ -138,8 +138,8 @@ impl TaikoGradualPerformance {
 
 #[cfg(test)]
 mod tests {
+    use crate::taiko_2025_october::TaikoPerformance;
     use rosu_pp::Beatmap;
-use crate::taiko_2025_october::TaikoPerformance;
 
     use super::*;
 

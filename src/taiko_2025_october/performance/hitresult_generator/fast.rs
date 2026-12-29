@@ -1,10 +1,10 @@
 use std::cmp;
 
+use crate::taiko_2025_october::{performance::InspectTaikoPerformance, Taiko, TaikoHitResults};
 use rosu_pp::any::{
-        HitResultGenerator,
-        hitresult_generator::{Fast, IgnoreAccuracy},
-    };
-use crate::taiko_2025_october::{Taiko, TaikoHitResults, performance::InspectTaikoPerformance};
+    hitresult_generator::{Fast, IgnoreAccuracy},
+    HitResultGenerator,
+};
 
 impl HitResultGenerator<Taiko> for Fast {
     fn generate_hitresults(inspect: InspectTaikoPerformance<'_>) -> TaikoHitResults {
@@ -71,9 +71,9 @@ impl HitResultGenerator<Taiko> for Fast {
 
 #[cfg(test)]
 mod tests {
+    use crate::taiko_2025_october::TaikoDifficultyAttributes;
+    use rosu_pp::any::HitResultPriority;
     use rosu_pp::Difficulty;
-use rosu_pp::any::HitResultPriority;
-use crate::taiko_2025_october::TaikoDifficultyAttributes;
 
     use super::*;
 

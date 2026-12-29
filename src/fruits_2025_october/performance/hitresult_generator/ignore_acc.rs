@@ -1,10 +1,10 @@
 use std::cmp;
 
-use rosu_pp::any::HitResultGenerator;
-use rosu_pp::any::hitresult_generator::IgnoreAccuracy;
+use crate::fruits_2025_october::performance::inspect::InspectCatchPerformance;
 use crate::fruits_2025_october::Catch;
 use crate::fruits_2025_october::CatchHitResults;
-use crate::fruits_2025_october::performance::inspect::InspectCatchPerformance;
+use rosu_pp::any::hitresult_generator::IgnoreAccuracy;
+use rosu_pp::any::HitResultGenerator;
 
 impl HitResultGenerator<Catch> for IgnoreAccuracy {
     fn generate_hitresults(inspect: InspectCatchPerformance<'_>) -> CatchHitResults {
@@ -134,8 +134,8 @@ impl HitResultGenerator<Catch> for IgnoreAccuracy {
 
 #[cfg(test)]
 mod tests {
-    use rosu_pp::Difficulty;
     use crate::fruits_2025_october::CatchDifficultyAttributes;
+    use rosu_pp::Difficulty;
 
     use super::*;
 

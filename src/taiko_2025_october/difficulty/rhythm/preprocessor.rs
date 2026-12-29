@@ -1,7 +1,7 @@
 use crate::taiko_2025_october::difficulty::{
-        object::{TaikoDifficultyObject, TaikoDifficultyObjects},
-        utils::interval_grouping::group_by_interval,
-    };
+    object::{TaikoDifficultyObject, TaikoDifficultyObjects},
+    utils::interval_grouping::group_by_interval,
+};
 use crate::util::sync::RefCount;
 
 use super::data::{

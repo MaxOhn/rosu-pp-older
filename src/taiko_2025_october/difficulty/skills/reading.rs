@@ -1,7 +1,7 @@
 use crate::taiko_2025_october::difficulty::{
-        evaluators::ReadingEvaluator,
-        object::{TaikoDifficultyObject, TaikoDifficultyObjects},
-    };
+    evaluators::ReadingEvaluator,
+    object::{TaikoDifficultyObject, TaikoDifficultyObjects},
+};
 use crate::util::{difficulty::logistic, sync::Weak};
 
 define_skill! {

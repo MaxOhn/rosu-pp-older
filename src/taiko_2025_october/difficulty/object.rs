@@ -3,14 +3,17 @@ use std::{
     slice::Iter,
 };
 
-use rosu_pp::Beatmap;
 use crate::any::difficulty::object::{HasStartTime, IDifficultyObject, IDifficultyObjects};
-use rosu_pp::model::control_point::{EffectPoint, TimingPoint};
 use crate::taiko_2025_october::{
-        difficulty::utils::has_interval::HasInterval,
-        object::{HitType, TaikoObject},
-    };
-use crate::util::{control_points::{effect_point_at, timing_point_at}, sync::RefCount};
+    difficulty::utils::has_interval::HasInterval,
+    object::{HitType, TaikoObject},
+};
+use crate::util::{
+    control_points::{effect_point_at, timing_point_at},
+    sync::RefCount,
+};
+use rosu_pp::model::control_point::{EffectPoint, TimingPoint};
+use rosu_pp::Beatmap;
 
 use super::{color::color_data::ColorData, rhythm::rhythm_data::RhythmData};
 
@@ -115,11 +118,10 @@ fn calculate_slider_velocity(
     clock_rate: f64,
     global_slider_velocity: f64,
 ) -> f64 {
-    let active_effect_control_point_scroll_speed =
-        effect_point_at(&map.effect_points, start_time).map_or(
-            EffectPoint::DEFAULT_SCROLL_SPEED,
-            |effect_point| effect_point.scroll_speed,
-        );
+    let active_effect_control_point_scroll_speed = effect_point_at(&map.effect_points, start_time)
+        .map_or(EffectPoint::DEFAULT_SCROLL_SPEED, |effect_point| {
+            effect_point.scroll_speed
+        });
 
     global_slider_velocity * active_effect_control_point_scroll_speed * clock_rate
 }

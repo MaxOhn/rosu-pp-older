@@ -2,18 +2,17 @@ use std::{cmp, iter::Peekable, vec};
 
 use rosu_map::section::events::BreakPeriod;
 
-use rosu_pp::Beatmap;
 use crate::any_2025_october::hit_result::HitResult;
-use rosu_pp::model::beatmap::BeatmapAttributes;
 use crate::osu_2025_october::{
-        legacy_score_simulator::{
-            AddScoreComboMultiplier, IncreaseCombo, IsBonus, LegacyScoreAttributes,
-            LegacyScoreSimulatorInner,
-        },
-        object::{NestedSliderObjectKind, OsuObject, OsuObjectKind},
-    };
+    legacy_score_simulator::{
+        AddScoreComboMultiplier, IncreaseCombo, IsBonus, LegacyScoreAttributes,
+        LegacyScoreSimulatorInner,
+    },
+    object::{NestedSliderObjectKind, OsuObject, OsuObjectKind},
+};
 use crate::util::ruleset_ext::calculate_difficulty_peppy_stars;
-
+use rosu_pp::model::beatmap::BeatmapAttributes;
+use rosu_pp::Beatmap;
 
 pub struct GradualLegacyScoreSimulator {
     map_attrs: BeatmapAttributes,
